@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solfedge"
+version = "0.0.1"
+description = "Solfedge offline audio pipeline: audio -> target melody (notes.json)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "librosa",
+    "soundfile",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+# Web service layer (FastAPI app + async job pipeline). Lightweight; no ML.
+app = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy>=2",
+    "python-multipart",
+]
+# Heavy, optional. Note: in some sandboxes the model-weight CDNs are blocked,
+# so these install fine but a real run may fail to fetch weights.
+separation = ["torch", "demucs"]
+crepe = ["crepe", "tensorflow"]
+dev = [
+    "pytest",
+    "httpx",  # FastAPI TestClient
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy>=2",
+    "python-multipart",
+]
+
+[project.scripts]
+solfedge-extract = "solfedge.pipeline:main"
+
+[tool.setuptools.packages.find]
+include = ["solfedge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
