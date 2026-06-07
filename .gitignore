@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Pipeline output
+out/
+*.wav
+*.mp3
+notes.json
+plot.png
+
+# Local web-service runtime (SQLite db + file store)
+data/
+*.sqlite
+*.db
+
+# OS / editor
+.DS_Store
